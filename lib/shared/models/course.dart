@@ -6,6 +6,9 @@ class Course {
     required this.teacherName,
     required this.level,
     required this.format,
+    required this.sessionType,
+    required this.durationMinutes,
+    required this.capacity,
     required this.price,
     required this.ratingAverage,
   });
@@ -16,7 +19,9 @@ class Course {
   final String teacherName;
   final String level;
   final String format;
+  final String sessionType;
+  final int durationMinutes;
+  final int capacity;
   final int price;
   final double ratingAverage;
 }
-

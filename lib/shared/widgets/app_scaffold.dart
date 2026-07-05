@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/theme/app_theme.dart';
+
 class AppScaffold extends StatelessWidget {
   const AppScaffold({required this.child, super.key});
 
@@ -12,11 +14,49 @@ class AppScaffold extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('EduConnect'),
+        titleSpacing: 16,
+        title: Row(
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(
+                color: AppTheme.gold,
+                shape: BoxShape.circle,
+              ),
+              child: const Text(
+                'gY',
+                style: TextStyle(
+                  color: AppTheme.navy,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            const Text(
+              'grandsYI',
+              style: TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ],
+        ),
         actions: [
-          TextButton(
-            onPressed: () => context.go('/profile'),
-            child: const Text('Profil'),
+          IconButton(
+            tooltip: 'Messages',
+            onPressed: () {},
+            icon: const Icon(Icons.chat_bubble_outline),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: IconButton.filled(
+              tooltip: 'Notifications',
+              style: IconButton.styleFrom(
+                backgroundColor: AppTheme.gold,
+                foregroundColor: AppTheme.navy,
+              ),
+              onPressed: () {},
+              icon: const Icon(Icons.notifications_none),
+            ),
           ),
         ],
       ),
@@ -36,10 +76,26 @@ class AppScaffold extends StatelessWidget {
           }
         },
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.dashboard_outlined), selectedIcon: Icon(Icons.dashboard), label: 'Accueil'),
-          NavigationDestination(icon: Icon(Icons.school_outlined), selectedIcon: Icon(Icons.school), label: 'Cours'),
-          NavigationDestination(icon: Icon(Icons.event_note_outlined), selectedIcon: Icon(Icons.event_note), label: 'Réservations'),
-          NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profil'),
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: 'Accueil',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.menu_book_outlined),
+            selectedIcon: Icon(Icons.menu_book),
+            label: 'Cours',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.calendar_month_outlined),
+            selectedIcon: Icon(Icons.calendar_month),
+            label: 'Planning',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profil',
+          ),
         ],
       ),
     );
@@ -58,4 +114,3 @@ class AppScaffold extends StatelessWidget {
     return 0;
   }
 }
-

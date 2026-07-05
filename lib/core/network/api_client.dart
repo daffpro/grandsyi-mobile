@@ -42,9 +42,9 @@ class ApiClient {
 
   Future<List<Metric>> fetchMetrics() async {
     return [
-      const Metric(label: 'Sessions', value: '372', detail: '+18 %'),
-      const Metric(label: 'Commission', value: '421 500 XOF', detail: '10 %'),
-      const Metric(label: 'Professeurs', value: '214', detail: 'vérifiés'),
+      const Metric(label: 'Cours actifs', value: '3', detail: '2 en ligne'),
+      const Metric(label: 'Progression', value: '68 %', detail: 'Pack mensuel'),
+      const Metric(label: 'Supports', value: '12', detail: 'Docs et videos'),
     ];
   }
 
@@ -52,11 +52,14 @@ class ApiClient {
     return [
       const Course(
         id: 'course-1',
-        title: 'Mathématiques Terminale',
-        subject: 'Mathématiques',
+        title: 'Mathematiques Terminale',
+        subject: 'Mathematiques',
         teacherName: 'Mamadou Ndiaye',
         level: 'Terminale',
         format: 'En ligne',
+        sessionType: 'Individuel',
+        durationMinutes: 60,
+        capacity: 1,
         price: 10000,
         ratingAverage: 4.8,
       ),
@@ -65,8 +68,11 @@ class ApiClient {
         title: 'Conversation anglaise',
         subject: 'Anglais',
         teacherName: 'Sokhna Ba',
-        level: 'Intermédiaire',
+        level: 'Intermediaire',
         format: 'Hybride',
+        sessionType: 'Groupe',
+        durationMinutes: 90,
+        capacity: 8,
         price: 8500,
         ratingAverage: 4.7,
       ),
@@ -77,13 +83,25 @@ class ApiClient {
     return [
       Booking(
         id: 'booking-1',
-        courseTitle: 'Mathématiques Terminale',
+        courseTitle: 'Mathematiques Terminale',
         teacherName: 'Mamadou Ndiaye',
-        scheduledAt: DateTime(2026, 6, 25, 14),
-        status: 'confirmed',
+        scheduledAt: DateTime(2026, 7, 25, 14),
+        status: 'Confirme',
+        paymentStatus: 'Paiement valide',
+        deliveryMode: 'En ligne',
+        accessLabel: 'Salle Zoom prete',
         totalAmount: 10000,
-        platformCommission: 1000,
-        teacherAmount: 9000,
+      ),
+      Booking(
+        id: 'booking-2',
+        courseTitle: 'Conversation anglaise',
+        teacherName: 'Sokhna Ba',
+        scheduledAt: DateTime(2026, 7, 27, 18),
+        status: 'En attente',
+        paymentStatus: 'Paiement mensuel a finaliser',
+        deliveryMode: 'Hybride',
+        accessLabel: 'Lieu et lien apres confirmation',
+        totalAmount: 25000,
       ),
     ];
   }
@@ -92,12 +110,18 @@ class ApiClient {
     return [
       const Product(
         id: 'product-1',
-        title: 'Fiches de révision Bac Maths',
-        type: 'Pack exercices',
+        title: 'Fiches de revision Bac Maths',
+        type: 'Document',
         teacherName: 'Mamadou Ndiaye',
         price: 4500,
+      ),
+      const Product(
+        id: 'product-2',
+        title: 'Replay: methodes de dissertation',
+        type: 'Video',
+        teacherName: 'Sokhna Ba',
+        price: 0,
       ),
     ];
   }
 }
-

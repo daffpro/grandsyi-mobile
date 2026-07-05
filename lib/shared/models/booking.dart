@@ -5,9 +5,10 @@ class Booking {
     required this.teacherName,
     required this.scheduledAt,
     required this.status,
+    required this.paymentStatus,
+    required this.deliveryMode,
+    required this.accessLabel,
     required this.totalAmount,
-    required this.platformCommission,
-    required this.teacherAmount,
   });
 
   final String id;
@@ -15,8 +16,8 @@ class Booking {
   final String teacherName;
   final DateTime scheduledAt;
   final String status;
+  final String paymentStatus;
+  final String deliveryMode;
+  final String accessLabel;
   final int totalAmount;
-  final int platformCommission;
-  final int teacherAmount;
 }
-
